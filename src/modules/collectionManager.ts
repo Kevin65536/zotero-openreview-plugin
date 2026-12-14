@@ -18,8 +18,8 @@ export class CollectionManager {
     const collections = Zotero.Collections.getByLibrary(libraryID);
     for (const collection of collections) {
       if (collection.name === name) {
-        // If parentId matches (or both are undefined), return existing
-        if (parentId === collection.parentID) {
+        // Zotero returns false for a root collection, while callers omit parentId.
+        if (parentId === (collection.parentID || undefined)) {
           ztoolkit.log(`Found existing collection: ${name}`);
           return collection;
         }

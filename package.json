@@ -1,7 +1,7 @@
 {
   "name": "zotero-openreview",
   "type": "module",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Import papers from OpenReview workshops and venues into Zotero",
   "config": {
     "addonName": "Zotero OpenReview",
@@ -30,7 +30,7 @@
     "update-deps": "npm update --save"
   },
   "dependencies": {
-    "zotero-plugin-toolkit": "^5.1.0-beta.13"
+    "zotero-plugin-toolkit": "^6.0.0"
   },
   "devDependencies": {
     "@types/chai": "^5.2.3",

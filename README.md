@@ -1,9 +1,9 @@
 # Zotero OpenReview Plugin
 
-[![zotero target version](https://img.shields.io/badge/Zotero-9-green?style=flat-square&logo=zotero&logoColor=CC2936)](https://www.zotero.org/download/)
+[![zotero target version](https://img.shields.io/badge/Zotero-9%20%26%2010-green?style=flat-square&logo=zotero&logoColor=CC2936)](https://www.zotero.org/download/)
 
 Import papers from OpenReview workshops and venues directly into Zotero.
-Tested and confirmed compatible with Zotero 9.
+Tested and confirmed compatible with Zotero 9 and 10.
 
 ## Features
 
@@ -45,7 +45,7 @@ Tested and confirmed compatible with Zotero 9.
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) (LTS version)
-- [Zotero 9](https://www.zotero.org/download/)
+- [Zotero 9 or 10](https://www.zotero.org/download/)
 
 ### Setup
 

@@ -719,26 +719,34 @@ export class OpenReviewImporter {
   /**
    * Register menu items for the plugin
    */
-  static registerMenuItems(): void {
-    // Register File menu item
-    ztoolkit.Menu.register("menuFile", {
-      tag: "menuseparator",
-    });
+  static registerMenuItems(doc: Document): void {
+    // Use the existing XUL popups on both older and current Zotero versions.
+    for (const [popupId, id] of [
+      ["menu_FilePopup", "zotero-openreview-import"],
+      ["zotero-collectionmenu", "zotero-openreview-import-collection"],
+    ]) {
+      const popup = doc.getElementById(popupId);
+      if (!popup || doc.getElementById(id)) continue;
 
-    ztoolkit.Menu.register("menuFile", {
-      tag: "menuitem",
-      id: "zotero-openreview-import",
-      label: getString("menuitem-import-openreview"),
-      commandListener: () => this.openImportDialog(),
-    });
-
-    // Register right-click menu item on collections
-    ztoolkit.Menu.register("collection", {
-      tag: "menuitem",
-      id: "zotero-openreview-import-collection",
-      label: getString("menuitem-import-openreview"),
-      commandListener: () => this.openImportDialog(),
-    });
+      if (popupId === "menu_FilePopup") {
+        ztoolkit.UI.appendElement(
+          { tag: "menuseparator", namespace: "xul" },
+          popup,
+        );
+      }
+      ztoolkit.UI.appendElement(
+        {
+          tag: "menuitem",
+          namespace: "xul",
+          id,
+          attributes: { label: getString("menuitem-import-openreview") },
+          listeners: [
+            { type: "command", listener: () => this.openImportDialog() },
+          ],
+        },
+        popup,
+      );
+    }
   }
 
   /**
